@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Linq;
 using System.Text;
+using HomosexualPrecepts.HarmonyPatches;
 using HomosexualPrecepts.PreceptComps;
 using RimWorld;
 using Verse;
@@ -85,6 +86,8 @@ public class Precept_ForcedTrait : Precept
     public override void Notify_MemberLost(Pawn pawn)
     {
         base.Notify_MemberLost(pawn);
+        if (PawnPatches.IsPawnExitingMap(pawn)) return;
+
         // 死亡时不移除
         if (pawn.Dead && pawn.ideo?.Ideo == ideo) return;
 
