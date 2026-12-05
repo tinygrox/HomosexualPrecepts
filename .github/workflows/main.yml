@@ -65,7 +65,7 @@ jobs:
           echo "Packing for $REPO_NAME..."
 
           # -q 表示安静模式，-r 表示递归
-          zip -q -r "${REPO_NAME}.zip" 1.6 About Common Languages
+          zip -q -r "${REPO_NAME}.zip" . -x ".git/*" ".github/*" "Source/*" ".editorconfig" ".gitignore"
 
       # 创建 Release 并上传
       - name: Create Release
